@@ -1,6 +1,6 @@
 /* SCENT 生まれ日占い サービスワーカー
    内容を更新したら、下の VERSION の数字を上げてください。 */
-var VERSION = 'v5';
+var VERSION = 'v6';
 var CACHE = 'scent-uranai-' + VERSION;
 var FONT_CACHE = 'scent-uranai-fonts-v1';
 var SHELL = [
@@ -53,6 +53,9 @@ self.addEventListener('fetch', function (e) {
   }
 
   if (url.origin !== self.location.origin) return;
+
+  // 同じサイトに置いた別アプリ（例：shushi/）には手を出さない
+  if (url.pathname.indexOf(new URL('./shushi/', self.location).pathname) === 0) return;
 
   // ページ本体：オンラインなら最新を取って保存（＝新しい版は次回起動時に反映）。オフラインなら保存済みを表示
   if (req.mode === 'navigate') {
